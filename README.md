@@ -7,11 +7,12 @@ Ce programme ne devrait pas être utilisé dans un contexte où la sécurité du
 
 ## Installation
 Vous devez d'abord installer les dépendances suivantes:
-- un compilateur C (gcc ou clang)
-- la bibliothèque ncurses et ses en-têtes de développement, préférablement la version wide-characters (cherchez un paquet dont le nom ressemble à libncursesw et un autre ressemblant à libncursesw-dev)
-- gpm (facultatif; pour utiliser la souris dans un tty)
+- un compilateur C (`gcc` ou `clang`)
+- la bibliothèque ncurses et ses en-têtes de développement, préférablement la version wide-characters (cherchez un paquet dont le nom ressemble à `libncursesw` et un autre ressemblant à `libncursesw-dev`)
+- `gpm` (facultatif; pour utiliser la souris dans un tty)
 - systemd (facultatif; pour le démarrage automatique)
-- git et un programme install compatible BSD (facultatifs; seulement pour suivre les instructions)
+- `help2man` (facultatif; pour construire la page de manuel)
+- `git` et un programme `install` compatible BSD (facultatifs; seulement pour suivre les instructions)
 
 Suivez les instructions suivantes pour installer correctement le programme:
 
