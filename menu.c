@@ -91,7 +91,7 @@ void gestion_arguments (char arg[])
 	{strcpy(nom_fichier, arg); fconfig_en_attente = FALSE;}
 
 	else if (!strcmp(arg, "--version") || !strcmp(arg, "-v"))
-	{printf("version %s\n", VERSION); exit(0);}
+	{printf("login_menu version %s\n", VERSION); exit(0);}
 
 	else if (!strcmp(arg, "--help") || !strcmp(arg, "-h") || !strcmp(arg, "--aide") || !strcmp(arg, "-a") || !strcmp(arg, "-?"))
 	{
@@ -101,13 +101,13 @@ void gestion_arguments (char arg[])
 		printf("Ce petit programme génère un menu ncurses permettant de choisir de quelle manière se connecter à l'ordinateur.\n");
 		printf("Il est normalement appelé par systemd en tant que \"login manager\".\n\n");
 
-		printf("Voici la liste des arguments que peut recevoir ce programme:\n");
-		printf("--version (-v)     -> Affiche la version du programme et quitte.\n");
-		printf("--aide (-?)        -> Affiche ce texte et quitte.\n");
-		printf("--avec-souris (-s) -> Démarre le programme avec le support de la souris.\n");
-		printf("--quittable (-q)   -> Permet de quitter le programme en entrant \"q\".\n");
-		printf("--espacement (-e)  -> Indique que le prochain argument sera le nombre de lignes vides à laisser entre chaque option (de 0 a 6 seulement).\n");
-		printf("--fconfig (-f)     -> Indique que le prochain argument sera le chemin d'accès au fichier de configuration (sans espace!).\n");
+		printf("Voici la liste des arguments que peut recevoir ce programme:\n\n");
+		printf(" --version (-v)     -> Affiche la version du programme et quitte.\n");
+		printf(" --aide (-?)        -> Affiche ce texte et quitte.\n");
+		printf(" --avec-souris (-s) -> Démarre le programme avec le support de la souris.\n");
+		printf(" --quittable (-q)   -> Permet de quitter le programme en entrant \"q\".\n");
+		printf(" --espacement (-e)  -> Indique que le prochain argument sera le nombre de lignes vides à laisser entre chaque option (de 0 a 6 seulement).\n");
+		printf(" --fconfig (-f)     -> Indique que le prochain argument sera le chemin d'accès au fichier de configuration (sans espace!).\n");
 
 		exit(0);
 	}
@@ -117,7 +117,7 @@ void gestion_arguments (char arg[])
 
 	else if (!strcmp(arg, "--espacement") || !strcmp(arg, "-e"))
 	{espacement_en_attente = TRUE;}
-	
+
 	else if (!strcmp(arg, "--avec-souris") || !strcmp(arg, "-s"))
 	{souris = TRUE;}
 
@@ -356,7 +356,7 @@ int main (int argc, char* argv[])
 			{choix--;}
 			rafraichir();
 			break;
-		
+
 		//Redessiner (ne devrait pas être utile, mais au cas où):
 		case 'r':
 		case 'R':
@@ -382,7 +382,7 @@ int main (int argc, char* argv[])
 			else //option != finale
 			{system(options[choix].cmd);}
 			break;
-		
+
 		//Souris
 		case KEY_MOUSE:
 			getmouse(&mev);

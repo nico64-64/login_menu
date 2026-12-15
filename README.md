@@ -53,10 +53,17 @@ systemctl daemon-reload
 systemctl start login_menu@tty1 #remplacez tty1 par les tty voulus
 ```
 
+### Installation de la page de manuel
+8. Installez la page de manuel
+```bash
+help2man -N -L C.UTF-8 -s 8 -n "Menu de connexion TUI" -i man.txt -o login_menu.8 /sbin/login_menu
+sudo install -vm644 -o0 -g0 login_menu.8 /usr/share/man/man8/login_menu.8
+```
+
 ## Usage
 Si vous avez suivi les instructions pour le démarrage automatique avec systemd, aucune autre action n'est requise.
 
-Sinon, vous pouvez démarrer le programme manuellement depuis un terminal avec `sudo /sbin/login_menu`. Le programme est installé dans /sbin, qui n'est normalement pas sur le `$PATH` des usagers normaux parce qu'il ne sert justement pas aux usager normaux. Il est important de le démarrer en tant que root.
+Sinon, vous pouvez démarrer le programme manuellement depuis un terminal avec `sudo /sbin/login_menu`. Le programme est installé dans `/sbin`, qui n'est normalement pas sur le `$PATH` des usagers normaux parce qu'il ne sert justement pas aux usager normaux. Il est important de le démarrer en tant que root.
 
 ### Arguments
 Vous pouvez afficher la liste des arguments supportés avec `/sbin/login_menu --help`.
