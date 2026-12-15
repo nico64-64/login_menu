@@ -58,7 +58,7 @@ systemctl start login_menu@tty1 #remplacez tty1 par les tty voulus
 8. Installez la page de manuel
 ```bash
 help2man -N -L C.UTF-8 -s 8 -n "Menu de connexion TUI" -i man.txt -o login_menu.8 /sbin/login_menu
-sudo install -vm644 -o0 -g0 login_menu.8 /usr/share/man/man8/login_menu.8
+sudo install -vm644 -o0 -g0 login_menu.8 /usr/share/man/man8
 ```
 
 ## Usage
@@ -69,12 +69,12 @@ Sinon, vous pouvez démarrer le programme manuellement depuis un terminal avec `
 ### Arguments
 Vous pouvez afficher la liste des arguments supportés avec `/sbin/login_menu --help`.
 
-Un argument particulièrement utile si vous démarrer le programme manuellement (pour le tester, par exemple) est `/sbin/login_menu -q`, puisque cela permet de quitter le programme en appuyant sur `q`. Je déconseille fortement d'activer cette option si ce n'est pas pour tester le programme.
+Un argument particulièrement utile si vous démarrez le programme manuellement (pour le tester, par exemple) est `-q`, puisque cela permet de quitter le programme en appuyant sur `q`. Je déconseille très fortement d'activer cette option si ce n'est pas pour tester le programme.
 
 Pour activer le support de la souris, vous devez utiliser l'argument `-s`.
 
 ### Fichier de configuration
-Le fichier de configuration par défaut (/etc/login_menu.conf) permet de se connecter au système, de suspendre l'ordinateur, de le redémarrer et de l'éteindre. Vous pouvez y ajouter autant d'autres options que vous voulez (ou en enlever), mais assurez-vous de ne pas en mettre trop, car le programme ne vérifie pas si toutes les entrées fittent sur l'écran. Ça ne devrait quand même pas être un problème...
+Le fichier de configuration par défaut (`/etc/login_menu.conf`) permet de se connecter au système, de suspendre l'ordinateur, de le redémarrer et de l'éteindre. Vous pouvez y ajouter autant d'autres options que vous voulez (ou en enlever), mais assurez-vous de ne pas en mettre trop, car le programme ne vérifie pas si toutes les entrées fittent sur l'écran. Ça ne devrait quand même pas être un problème...
 
 ## Sécurité
 Ce programme, lorsque démarré par systemd avec le fichier de service par défaut, s'exécute en tant que root avant le login manager habituel (agetty) sur les tty où il est actif.
